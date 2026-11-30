@@ -78,32 +78,46 @@ export const NICHOS: Nicho[] = [
     id: "cozinha",
     nome: "Cozinha & Confeitaria",
     palavras: [
-      // eletroportateis de cozinha
+      // Termos compostos de proposito: palavra solta ("tabua", "waffle", "acetato", "faca") puxa
+      // tabua de passar, manta waffle, oculos de acetato, faca tatica. Casos em testes/nichos.test.mts.
+      // normalizar() mantem o "-": por isso as variantes "pao-duro", "air-fryer", "saca-rolha".
+      // eletroportateis e fogao
       "batedeira", "planetaria", "liquidificador", "mixer", "processador de alimentos", "multiprocessador",
-      "air fryer", "airfryer", "fritadeira", "cafeteira", "moedor de cafe", "chaleira", "sanduicheira",
-      "grill!", "panela eletrica", "panela de pressao", "forno eletrico", "micro-ondas", "microondas",
-      "maquina de waffle", "waffle", "pipoqueira", "espremedor", "centrifuga", "iogurteira", "maquina de pao",
-      "kitchenaid", "oster",
-      // panelas e formas
+      "mini processador", "air fryer", "air-fryer", "airfryer", "fritadeira", "cafeteira", "moedor de cafe",
+      "chaleira", "sanduicheira", "grill!", "panela eletrica", "panela de pressao", "forno eletrico",
+      "micro-ondas", "micro ondas", "microondas", "maquina de waffle", "waffleira", "pipoqueira", "espremedor",
+      "centrifuga de salada", "centrifuga de alimentos", "centrifuga de frutas", "centrifuga de suco",
+      "iogurteira", "maquina de pao", "panificadora", "cuscuzeira", "marmiteira", "fogao", "cooktop",
+      "kitchenaid",
+      // panelas, formas e mesa
       "panela", "frigideira", "cacarola", "wok!", "assadeira", "forma de bolo", "forma para bolo",
-      "forma de silicone", "forma de pudim", "forma de cupcake", "forma de aro", "forma redonda",
-      "forma retangular", "forma quadrada", "kit formas", "jogo de formas", "refratario", "travessa", "le creuset",
-      "brinox", "rochedo",
+      "forma de silicone", "forma de pudim", "forma para pudim", "forma de cupcake", "forma de aro",
+      "forma de pizza", "forma de pao", "forma de gelo", "forma antiaderente", "forma redonda",
+      "forma retangular", "forma quadrada", "kit formas", "jogo de formas", "refratario de vidro",
+      "refratarios de vidro", "jogo de refratarios", "marinex", "travessa de vidro", "travessa de porcelana",
+      "travessa de servir", "travessa oval", "aparelho de jantar", "faqueiro", "le creuset", "brinox", "rochedo",
       // utensilios
-      "faca de chef", "faca do chef", "jogo de facas", "faca!", "facas!", "tabua de corte", "tabua!",
-      "fouet", "batedor de ovos", "espatula", "pao duro", "escumadeira", "peneira", "ralador", "descascador",
+      "faca de chef", "faca do chef", "faca de cozinha", "facas de cozinha", "faca para carne", "faca de pao",
+      "faca santoku", "jogo de facas", "tabua de corte", "tabua de carne", "tabua de madeira", "tabua de frios",
+      "tabua de vidro", "tabua de queijo", "fouet", "batedor de ovos", "espatula de silicone",
+      "espatula de confeitar", "espatula culinaria", "espatula para bolo", "pao duro", "pao-duro", "escumadeira",
+      "peneira", "ralador", "descascador de legumes", "descascador de batata", "cortador de legumes",
+      "abridor de lata", "saca-rolha", "saca rolha", "escorredor de louca", "escorredor de macarrao",
       "rolo de massa", "boleador", "pinca culinaria", "colher medidora", "colheres medidoras",
       "xicara medidora", "copo medidor", "balanca de cozinha", "balanca culinaria", "termometro culinario",
-      "termometro para alimentos", "mandoline", "fatiador", "utensilio", "oxo!",
-      // confeitaria
-      "confeitar", "confeitaria", "bico de confeitar", "bicos de confeitar", "saco de confeitar",
-      "manga de confeitar", "bailarina giratoria", "boleira", "suporte para bolo", "cortador de biscoito",
-      "cortadores de biscoito", "forminha", "forminhas", "corante alimenticio", "corante gel", "granulado",
-      "chocolate nobre", "chocolate em barra", "callebaut", "harald", "cacau em po", "fondant", "acetato",
-      "tapete de silicone", "papel manteiga", "macarico culinario", "wilton",
+      "termometro para alimentos", "mandoline", "fatiador", "utensilio de cozinha", "utensilios de cozinha",
+      "utensilios de silicone", "kit utensilios", "oxo!",
+      // confeitaria ("confeit" pega confeitar, confeitaria, confeiteiro)
+      "confeit", "bailarina giratoria", "boleira", "suporte para bolo", "cortador de biscoito",
+      "cortadores de biscoito", "forminha de papel", "forminhas de papel", "forminha para doce",
+      "forminhas para doce", "forminha de cupcake", "forminhas de cupcake", "forminha de silicone",
+      "forminhas de silicone", "corante alimenticio", "corante gel", "granulado de chocolate",
+      "granulado colorido", "chocolate nobre", "chocolate em barra", "callebaut", "harald", "cacau em po",
+      "fondant", "acetato para bolo", "rolo de acetato", "tapete de silicone culinario",
+      "tapete de silicone para forno", "tapete culinario", "papel manteiga", "macarico culinario", "wilton",
       // armazenamento
-      "pote hermetico", "potes hermeticos", "pote de vidro", "potes de vidro", "porta tempero",
-      "porta temperos", "organizador de cozinha", "marmita",
+      "pote hermetico", "potes hermeticos", "pote de vidro", "potes de vidro", "potes plasticos",
+      "tupperware", "porta tempero", "porta temperos", "organizador de cozinha", "marmita", "garrafa termica",
     ],
     // Sem fontes proprias de proposito: a oferta herda o nicho da fonte (classificarOfertasPendentes)
     // e cada URL de fonte guarda um nicho so. Reaproveitar as fontes de "casa" faria um ventilador

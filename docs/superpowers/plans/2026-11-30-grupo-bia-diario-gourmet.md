@@ -264,7 +264,7 @@ Pré-requisito: D1 a D4 decididas. Cada tarefa termina com uma verificação obj
 ### Tarefa B4: Marca "Bia Diário Gourmet"
 
 - [ ] **Nicho:** só `Cozinha & Confeitaria`.
-- [ ] **Palavras bloqueadas:** `ventilador, aspirador, colchao, sofa, ferramenta, furadeira, ar condicionado`
+- [ ] **Palavras bloqueadas:** `ventilador, aspirador, colchao, sofa, ferramenta, furadeira, ar condicionado, audio, behringer, mesa de som, parede, textura, tatica, canivete`. As 6 últimas cobrem falsos positivos conhecidos de "mixer" (mixer de áudio) e "rolo de massa" (rolo de textura para parede), que a revisão aceitou manter no nicho porque os termos compostos perderiam muitos produtos bons.
 - [ ] **Modelo de mensagem:**
 
 ```
@@ -282,7 +282,8 @@ _Achadinho da {{marca}}_
 ### Tarefa B5: Fontes
 
 - [ ] Ler e aceitar os termos das fontes de terceiros.
-- [ ] Ligar Promobit Eletroportáteis, Utensílios Domésticos (nicho `casa`) e Pechinchou. Depois da A2, salvar o grupo com `cozinha` já liga as duas primeiras sozinho.
+- [ ] Ligar Promobit Eletroportáteis, Utensílios Domésticos (nicho `casa`) e Pechinchou.
+- [ ] **Comportamento conhecido (aceito na revisão):** depois da A2, todo save do grupo com `cozinha` liga **as 5 fontes de `casa`**: Eletrodomésticos, Eletroportáteis, Utensílios, Cama Mesa e Banho, e Móveis e Decoração. Se alguma tiver sido desligada à mão, ela é religada. É o mesmo comportamento de um grupo `casa` no upstream. O filtro é pelo título, então a classificação não erra, o custo é só coleta a mais. Se o volume incomodar, a evolução é trocar `fontesDe` por uma lista de URLs.
 - [ ] **Monitor de Preço:** cadastrar os 10 itens que a Bia usa de verdade nas receitas (batedeira, formas, bicos, balança, chocolate) com o preço-alvo. Isso é a curadoria autêntica dela.
 - [ ] **Espelho (opcional):** só grupos de cozinha que permitam.
 - [ ] **Verificar:** em Ofertas, depois de "Sincronizar agora", aparecem ofertas novas, e as de cozinha estão marcadas com o nicho `cozinha`.
