@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NICHOS, NICHOS_POR_ID, classificarNichos } from "../src/lib/nichos.ts";
+import { NICHOS, NICHOS_POR_ID, classificarNichos, nichosParaLigarFontes } from "../src/lib/nichos.ts";
 
 const DEVEM_ENTRAR = [
   "Batedeira Planetária Mondial 700W 4L",
@@ -39,4 +39,16 @@ test("nenhuma URL de fonte e compartilhada entre dois nichos", () => {
 
 test("cozinha existe e nao tem fonte propria", () => {
   assert.equal(NICHOS_POR_ID.get("cozinha")?.fontes.length, 0);
+});
+
+test("nichosParaLigarFontes: cozinha liga as fontes de casa", () => {
+  assert.deepEqual(nichosParaLigarFontes(["cozinha"]), ["casa"]);
+});
+
+test("nichosParaLigarFontes: sem duplicar quando casa tambem foi escolhido", () => {
+  assert.deepEqual(nichosParaLigarFontes(["cozinha", "casa"]), ["casa"]);
+});
+
+test("nichosParaLigarFontes: nicho normal passa direto e id invalido some", () => {
+  assert.deepEqual(nichosParaLigarFontes(["pet", "xyz"]), ["pet"]);
 });

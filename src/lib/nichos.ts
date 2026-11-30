@@ -12,6 +12,8 @@ export interface Nicho {
   nome: string;
   palavras: string[];
   fontes: FonteNicho[];
+  /** Usa as fontes de outro nicho (sem trocar o nicho delas). Ex.: cozinha -> casa. */
+  fontesDe?: string;
 }
 
 const promobit = (slug: string, nome: string): FonteNicho => ({
@@ -108,6 +110,7 @@ export const NICHOS: Nicho[] = [
     // de Eletroportateis virar "cozinha". Aqui a classificacao e so pelo titulo; as ofertas chegam
     // pelas fontes de "casa" (Eletroportateis, Utensilios Domesticos).
     fontes: [],
+    fontesDe: "casa",
   },
   {
     id: "beleza",
@@ -240,4 +243,15 @@ export function lerListaNichos(valor: string | null | undefined): string[] {
     .split(",")
     .map((s) => s.trim())
     .filter((s) => NICHOS_POR_ID.has(s));
+}
+
+/** Quais nichos precisam ter as fontes ligadas para um grupo com estes nichos. */
+export function nichosParaLigarFontes(ids: string[]): string[] {
+  const saida = new Set<string>();
+  for (const id of ids) {
+    const nicho = NICHOS_POR_ID.get(id);
+    if (!nicho) continue;
+    saida.add(nicho.fontesDe && NICHOS_POR_ID.has(nicho.fontesDe) ? nicho.fontesDe : id);
+  }
+  return Array.from(saida);
 }

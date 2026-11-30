@@ -1,6 +1,6 @@
 import { gerarId, getConfigOperacao, expirarOfertasAntigas } from "./db";
 import { getDbV4, salvarConfigAutomacao } from "./db-v4";
-import { FONTES_GERAIS, NICHOS, NICHOS_POR_ID, classificarNichos, lerListaNichos } from "./nichos";
+import { FONTES_GERAIS, NICHOS, NICHOS_POR_ID, classificarNichos, lerListaNichos, nichosParaLigarFontes } from "./nichos";
 import { dispararOfertaEmGrupos, inicioDoDiaISO } from "./disparador";
 import { detectarLoja, ehLojaOficial, linkDeLojaOficial, type LojaOficial } from "./afiliado";
 import { formatarMensagemOferta } from "./parser";
@@ -290,7 +290,7 @@ export function atualizarGrupo(
     Number(novo.ativo),
     jid
   );
-  if (parcial.nichos !== undefined) ligarFontesDosNichos(novo.nichos);
+  if (parcial.nichos !== undefined) ligarFontesDosNichos(nichosParaLigarFontes(novo.nichos));
   // Mudou o filtro: a esteira do grupo e refeita na hora (o que voce mexeu na mao fica)
   const mudouFiltro = ["nichos", "desconto_min", "lojas", "preco_min", "preco_max"].some(
     (k) => (parcial as Record<string, unknown>)[k] !== undefined
