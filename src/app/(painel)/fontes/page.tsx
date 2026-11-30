@@ -7,7 +7,7 @@ import { Gaveta } from "@/components/ui/gaveta";
 import { FONTES_GERAIS, NICHOS } from "@/lib/nichos";
 
 const COR_NICHO: Record<string, string> = {
-  tech: "#1E293B", celulares: "#0284C7", games: "#4F46E5", casa: "#B45309", beleza: "#DB2777",
+  tech: "#1E293B", celulares: "#0284C7", games: "#4F46E5", casa: "#B45309", cozinha: "#C2410C", beleza: "#DB2777",
   moda: "#7C3AED", fitness: "#15803D", bebes: "#0EA5E9", pet: "#A16207", mercado: "#DC2626",
   ferramentas: "#475569", auto: "#334155", livros: "#9333EA", viagem: "#0F766E",
 };

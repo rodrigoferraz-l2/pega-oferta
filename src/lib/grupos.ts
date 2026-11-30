@@ -333,6 +333,24 @@ export function ligarFontesDosNichos(nichos: string[]): number {
         ligadas++;
       }
     }
+    // Fontes emprestadas: so liga, sem trocar o nicho da fonte (o titulo decide o nicho da oferta)
+    for (const f of nicho.garimpa || []) {
+      const existe = db.prepare("SELECT id, ativa FROM fontes WHERE url = ?").get(f.url) as
+        | { id: string; ativa: number }
+        | undefined;
+      if (existe) {
+        if (!existe.ativa) {
+          db.prepare("UPDATE fontes SET ativa = 1 WHERE id = ?").run(existe.id);
+          ligadas++;
+        }
+      } else {
+        db.prepare(
+          `INSERT INTO fontes (id, nome, tipo, url, loja_padrao, marca_id, ativa, intervalo_min, ultima_coleta, total_coletadas, criado_em, nicho)
+           VALUES (?, ?, 'rss', ?, 'outra', ?, 1, 15, NULL, 0, ?, '')`
+        ).run(gerarId("fnt"), f.nome, f.url, marca.id, new Date().toISOString());
+        ligadas++;
+      }
+    }
   }
   return ligadas;
 }

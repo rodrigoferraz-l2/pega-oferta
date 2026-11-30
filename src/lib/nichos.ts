@@ -12,6 +12,12 @@ export interface Nicho {
   nome: string;
   palavras: string[];
   fontes: FonteNicho[];
+  /**
+   * Fontes que o nicho liga para garimpar, sem marcar as ofertas delas com este nicho:
+   * so o titulo decide. Serve para nicho estreito que aproveita fonte de nicho mais largo
+   * (ex.: Cozinha usa Eletroportateis, mas ventilador de la nao entra no grupo de cozinha).
+   */
+  garimpa?: FonteNicho[];
 }
 
 const promobit = (slug: string, nome: string): FonteNicho => ({
@@ -68,6 +74,38 @@ export const NICHOS: Nicho[] = [
       promobit("utensilios-domesticos", "Utensílios Domésticos"),
       promobit("cama-mesa-e-banho", "Cama, Mesa e Banho"),
       promobit("moveis-e-decoracao", "Móveis e Decoração"),
+    ],
+  },
+  {
+    id: "cozinha",
+    nome: "Cozinha & Culinária",
+    palavras: [
+      // Panelas e formas
+      "panela", "frigideira", "wok!", "cacarola", "cacarolas", "caldeirao", "leiteira", "cuscuzeira",
+      "chapa!", "grelha!", "assadeira", "forma de", "formas de", "forma!", "formas!", "refratario",
+      "travessa!", "travessas!",
+      // Utensilios
+      "utensilio", "espatula", "concha!", "pegador", "colher de pau", "colher de silicone", "colheres medidoras",
+      "xicara medidora", "copo medidor", "jarra medidora", "fouet", "batedor de ovo", "batedor manual", "ralador",
+      "peneira", "escorredor", "descascador", "fatiador", "mandolin", "abridor de lata", "espremedor",
+      "pilao", "moedor", "rolo de massa", "tabua de corte", "tabua de carne", "tabua de madeira", "faca!", "facas!",
+      "faqueiro", "talheres", "afiador", "chaira", "tesoura de cozinha", "luva termica", "pano de prato",
+      "avental", "porta tempero", "porta-tempero", "pote!", "potes!", "pote hermetico", "potes hermeticos",
+      "marmita", "tigela", "bowl!", "saladeira", "boleira", "confeit", "bico de confeitar", "saco de confeitar",
+      "termometro culinario", "termometro de cozinha", "balanca de cozinha", "balanca culinaria",
+      // Eletroportateis de cozinha
+      "airfryer", "air fryer", "fritadeira", "liquidificador", "batedeira", "mixer", "processador de alimentos",
+      "multiprocessador", "mini processador", "picador", "sanduicheira", "grill!", "torradeira", "cafeteira",
+      "chaleira", "panificadora", "maquina de pao", "pipoqueira", "iogurteira", "sorveteira", "extrator de suco",
+      "centrifuga de alimentos", "forno eletrico", "micro-ondas", "microondas", "cooktop", "fogao",
+      "churrasqueira eletrica", "seladora a vacuo", "embaladora a vacuo",
+      // Marcas so de cozinha
+      "kitchenaid", "tupperware", "le creuset", "rochedo", "brinox", "panelux", "nutribullet",
+    ],
+    fontes: [],
+    garimpa: [
+      promobit("eletroportateis", "Eletroportáteis"),
+      promobit("utensilios-domesticos", "Utensílios Domésticos"),
     ],
   },
   {
