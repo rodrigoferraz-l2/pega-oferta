@@ -12,8 +12,12 @@ export interface Nicho {
   nome: string;
   palavras: string[];
   fontes: FonteNicho[];
-  /** Usa as fontes de outro nicho (sem trocar o nicho delas). Ex.: cozinha -> casa. */
-  fontesDe?: string;
+  /**
+   * Fontes que o nicho liga para garimpar, sem marcar as ofertas delas com este nicho:
+   * so o titulo decide. Serve para nicho estreito que aproveita fonte de nicho mais largo
+   * (ex.: Cozinha usa Eletroportateis, mas ventilador de la nao entra no grupo de cozinha).
+   */
+  garimpa?: FonteNicho[];
 }
 
 const promobit = (slug: string, nome: string): FonteNicho => ({
@@ -76,7 +80,7 @@ export const NICHOS: Nicho[] = [
     // Nicho enxuto para grupo de cozinha/confeitaria (ex.: Bia Diário Gourmet).
     // Fica separado de "casa" para nao puxar sofa, colchao, ventilador etc.
     id: "cozinha",
-    nome: "Cozinha & Confeitaria",
+    nome: "Cozinha & Culinária",
     palavras: [
       // Termos compostos de proposito: palavra solta ("tabua", "waffle", "acetato", "faca") puxa
       // tabua de passar, manta waffle, oculos de acetato, faca tatica. Casos em testes/nichos.test.mts.
@@ -118,13 +122,23 @@ export const NICHOS: Nicho[] = [
       // armazenamento
       "pote hermetico", "potes hermeticos", "pote de vidro", "potes de vidro", "potes plasticos",
       "tupperware", "porta tempero", "porta temperos", "organizador de cozinha", "marmita", "garrafa termica",
+      // da feat/nicho-cozinha (termos soltos de la viraram compostos: concha, chapa, tigela, avental, pegador)
+      "caldeirao", "leiteira", "chapa bifeteira", "chapa para fogao", "grelha!", "torradeira", "sorveteira",
+      "extrator de suco", "picador de alimentos", "picador de legumes", "picador de alho",
+      "churrasqueira eletrica", "seladora a vacuo", "embaladora a vacuo", "pegador de massa",
+      "pegador de salada", "pegador de carne", "pegador de alimentos", "colher de pau", "colher de silicone",
+      "jarra medidora", "batedor manual", "pilao", "moedor de pimenta", "moedor de sal", "moedor de carne",
+      "afiador de faca", "chaira", "tesoura de cozinha", "luva termica", "pano de prato", "avental de cozinha",
+      "porta-tempero", "tigela de vidro", "tigela de inox", "tigela de porcelana", "jogo de tigelas", "saladeira",
+      "concha de feijao", "concha de silicone", "concha de inox", "talheres", "panelux", "nutribullet",
     ],
-    // Sem fontes proprias de proposito: a oferta herda o nicho da fonte (classificarOfertasPendentes)
-    // e cada URL de fonte guarda um nicho so. Reaproveitar as fontes de "casa" faria um ventilador
-    // de Eletroportateis virar "cozinha". Aqui a classificacao e so pelo titulo; as ofertas chegam
-    // pelas fontes de "casa" (Eletroportateis, Utensilios Domesticos).
+    // fontes vazio de proposito: a oferta herda o nicho da fonte (classificarOfertasPendentes) e cada
+    // URL guarda um nicho so. garimpa liga as fontes de "casa" sem trocar o nicho delas.
     fontes: [],
-    fontesDe: "casa",
+    garimpa: [
+      promobit("eletroportateis", "Eletroportáteis"),
+      promobit("utensilios-domesticos", "Utensílios Domésticos"),
+    ],
   },
   {
     id: "beleza",
@@ -257,15 +271,4 @@ export function lerListaNichos(valor: string | null | undefined): string[] {
     .split(",")
     .map((s) => s.trim())
     .filter((s) => NICHOS_POR_ID.has(s));
-}
-
-/** Quais nichos precisam ter as fontes ligadas para um grupo com estes nichos. */
-export function nichosParaLigarFontes(ids: string[]): string[] {
-  const saida = new Set<string>();
-  for (const id of ids) {
-    const nicho = NICHOS_POR_ID.get(id);
-    if (!nicho) continue;
-    saida.add(nicho.fontesDe && NICHOS_POR_ID.has(nicho.fontesDe) ? nicho.fontesDe : id);
-  }
-  return Array.from(saida);
 }

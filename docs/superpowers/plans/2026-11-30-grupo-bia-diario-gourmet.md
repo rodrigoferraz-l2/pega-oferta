@@ -4,11 +4,18 @@
 
 **Goal:** Colocar no ar um grupo de ofertas no WhatsApp com a curadoria da @biadiariogourmet (cozinha e confeitaria, Recife), rodando sozinho no pega-oferta com links de afiliado.
 
-**Architecture:** Fork do `matheusmongarde/pega-oferta` com um nicho novo, "Cozinha & Confeitaria" (`id: "cozinha"`), que classifica as ofertas só pelo título e pega emprestadas as fontes do nicho `casa`. O sistema roda numa VPS (pm2 + Caddy) com um número de WhatsApp dedicado. O grupo filtra só o nicho `cozinha` e começa em modo teste.
+**Architecture:** Fork do `matheusmongarde/pega-oferta` com um nicho novo, "Cozinha & Culinária" (`id: "cozinha"`), que classifica as ofertas só pelo título e pega emprestadas as fontes do nicho `casa`. O sistema roda numa VPS (pm2 + Caddy) com um número de WhatsApp dedicado. O grupo filtra só o nicho `cozinha` e começa em modo teste.
 
 **Tech Stack:** Next.js 15, Node 22.5+ (`node:sqlite`, `node:test` com `--experimental-strip-types`), Baileys (WhatsApp por QR), pm2, Caddy.
 
 ---
+
+## Nota de execução (30/11)
+
+A Parte A foi executada e depois juntada com a branch `feat/nicho-cozinha` do Rodrigo, que já existia no fork. Resultado na branch `nicho-cozinha`:
+- **A2 foi substituída pelo desenho da `feat/nicho-cozinha`:** o campo `garimpa` no nicho, com o loop correspondente em `ligarFontesDosNichos`. Ele liga só Eletroportáteis e Utensílios Domésticos e não troca o nicho delas. Saíram `fontesDe` e `nichosParaLigarFontes`, e a linha 293 de `grupos.ts` voltou a ser a do upstream.
+- O nicho se chama "Cozinha & Culinária" e tem cor na tela de Fontes.
+- A lista de palavras junta as duas versões. Os termos soltos viraram compostos, e cada caso está em `testes/nichos.test.mts`.
 
 ## Estado atual (ponto de partida)
 
@@ -23,7 +30,7 @@
 | D1 | De quem são as contas de afiliado | Bia / Rodrigo / split | Contas da Bia (a comissão é dela, e o Rodrigo opera) |
 | D2 | Número do WhatsApp que dispara | pessoal da Bia / chip dedicado | Chip dedicado (o risco de ban não atinge o número pessoal) |
 | D3 | Onde roda | PC do Rodrigo / VPS | VPS (o WhatsApp precisa de máquina ligada 24h) |
-| D4 | Nome do grupo | — | "Achadinhos da Bia · Cozinha & Confeitaria" |
+| D4 | Nome do grupo | — | "Achadinhos da Bia · Cozinha & Culinária" |
 
 ## Mapa de arquivos
 
@@ -118,7 +125,7 @@ Expected: `# pass 4` e `# fail 0`. O nicho já está no working tree, então aqu
 
 ```bash
 git add src/lib/nichos.ts testes/nichos.test.mts package.json
-git commit -m "feat(nichos): nicho Cozinha & Confeitaria classificado so pelo titulo"
+git commit -m "feat(nichos): nicho Cozinha & Culinária classificado so pelo titulo"
 ```
 
 ### Tarefa A2: Nicho `cozinha` liga as fontes de `casa` sem roubar o nicho delas
@@ -263,7 +270,7 @@ Pré-requisito: D1 a D4 decididas. Cada tarefa termina com uma verificação obj
 
 ### Tarefa B4: Marca "Bia Diário Gourmet"
 
-- [ ] **Nicho:** só `Cozinha & Confeitaria`.
+- [ ] **Nicho:** só `Cozinha & Culinária`.
 - [ ] **Palavras bloqueadas:** `ventilador, aspirador, colchao, sofa, ferramenta, furadeira, ar condicionado, audio, behringer, mesa de som, parede, textura, tatica, canivete`. As 6 últimas cobrem falsos positivos conhecidos de "mixer" (mixer de áudio) e "rolo de massa" (rolo de textura para parede), que a revisão aceitou manter no nicho porque os termos compostos perderiam muitos produtos bons.
 - [ ] **Modelo de mensagem:**
 
@@ -283,14 +290,14 @@ _Achadinho da {{marca}}_
 
 - [ ] Ler e aceitar os termos das fontes de terceiros.
 - [ ] Ligar Promobit Eletroportáteis, Utensílios Domésticos (nicho `casa`) e Pechinchou.
-- [ ] **Comportamento conhecido (aceito na revisão):** depois da A2, todo save do grupo com `cozinha` liga **as 5 fontes de `casa`**: Eletrodomésticos, Eletroportáteis, Utensílios, Cama Mesa e Banho, e Móveis e Decoração. Se alguma tiver sido desligada à mão, ela é religada. É o mesmo comportamento de um grupo `casa` no upstream. O filtro é pelo título, então a classificação não erra, o custo é só coleta a mais. Se o volume incomodar, a evolução é trocar `fontesDe` por uma lista de URLs.
+- [ ] Salvar o grupo com `cozinha` liga sozinho Eletroportáteis e Utensílios (via `garimpa`), sem trocar o nicho delas. Se uma delas for desligada à mão, o próximo save do grupo religa.
 - [ ] **Monitor de Preço:** cadastrar os 10 itens que a Bia usa de verdade nas receitas (batedeira, formas, bicos, balança, chocolate) com o preço-alvo. Isso é a curadoria autêntica dela.
 - [ ] **Espelho (opcional):** só grupos de cozinha que permitam.
 - [ ] **Verificar:** em Ofertas, depois de "Sincronizar agora", aparecem ofertas novas, e as de cozinha estão marcadas com o nicho `cozinha`.
 
 ### Tarefa B6: Configurar o grupo em modo teste (48h)
 
-- [ ] **Configurar o grupo:** nicho `Cozinha & Confeitaria`, desconto mínimo de 20%, lojas Mercado Livre, Amazon e Shopee, preço mínimo de R$ 15.
+- [ ] **Configurar o grupo:** nicho `Cozinha & Culinária`, desconto mínimo de 20%, lojas Mercado Livre, Amazon e Shopee, preço mínimo de R$ 15.
 - [ ] **Ritmo:** 1 oferta a cada 45 min, janela das 08:00 às 22:00 (cerca de 18 por dia). O artigo de referência mostra que excesso de ofertas é o que mais faz gente sair.
 - [ ] Deixar o **modo teste LIGADO** e o envio automático **Ligado**.
 - [ ] Depois de 48h, revisar a Esteira:

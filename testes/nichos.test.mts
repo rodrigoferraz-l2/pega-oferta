@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { NICHOS, NICHOS_POR_ID, classificarNichos, nichosParaLigarFontes } from "../src/lib/nichos.ts";
+import { NICHOS, NICHOS_POR_ID, classificarNichos } from "../src/lib/nichos.ts";
 
 const DEVEM_ENTRAR = [
   "Batedeira Planetária Mondial 700W 4L",
@@ -37,6 +37,16 @@ const DEVEM_ENTRAR = [
   "Rolo de Acetato para Bolo 10cm",
   "Faca de Cozinha Santoku",
   "Centrífuga de Salada",
+  // termos da feat/nicho-cozinha do Rodrigo
+  "Caldeirão Alumínio 10L",
+  "Leiteira Inox 1,5L",
+  "Torradeira Elétrica Britânia",
+  "Sorveteira Elétrica Cuisinart",
+  "Seladora a Vácuo Doméstica",
+  "Pegador de Massa Inox",
+  "Luva Térmica de Silicone",
+  "Tesoura de Cozinha Tramontina",
+  "Concha de Feijão Inox",
 ];
 
 const NAO_DEVEM_ENTRAR = [
@@ -61,6 +71,14 @@ const NAO_DEVEM_ENTRAR = [
   "Forminhas de Areia Praia Infantil",
   "Tapete de Silicone Antiderrapante para Banheiro",
   "Travessa Rack de Teto Universal",
+  // termos soltos da feat/nicho-cozinha que viraram compostos
+  "Concha Marinha Decorativa",
+  "Chapa de MDF 15mm Branca",
+  "Avental de Couro para Soldador",
+  "Tigela para Cachorro Inox",
+  "Pote de Ração 5kg",
+  "Pegador de Lixo Coletor",
+  "Mandolin Acústico Giannini",
 ];
 
 test("cozinha: produtos de cozinha e confeitaria entram", () => {
@@ -82,14 +100,13 @@ test("cozinha existe e nao tem fonte propria", () => {
   assert.equal(NICHOS_POR_ID.get("cozinha")?.fontes.length, 0);
 });
 
-test("nichosParaLigarFontes: cozinha liga as fontes de casa", () => {
-  assert.deepEqual(nichosParaLigarFontes(["cozinha"]), ["casa"]);
-});
-
-test("nichosParaLigarFontes: sem duplicar quando casa tambem foi escolhido", () => {
-  assert.deepEqual(nichosParaLigarFontes(["cozinha", "casa"]), ["casa"]);
-});
-
-test("nichosParaLigarFontes: nicho normal passa direto e id invalido some", () => {
-  assert.deepEqual(nichosParaLigarFontes(["pet", "xyz"]), ["pet"]);
+test("cozinha garimpa so Eletroportateis e Utensilios, que sao fontes de casa", () => {
+  // garimpa liga a fonte sem marcar as ofertas dela com "cozinha" (grupos.ts › ligarFontesDosNichos).
+  const garimpa = (NICHOS_POR_ID.get("cozinha")?.garimpa ?? []).map((f) => f.url).sort();
+  assert.deepEqual(garimpa, [
+    "https://www.promobit.com.br/promocoes/eletroportateis/",
+    "https://www.promobit.com.br/promocoes/utensilios-domesticos/",
+  ]);
+  const deCasa = new Set(NICHOS_POR_ID.get("casa")!.fontes.map((f) => f.url));
+  for (const url of garimpa) assert.ok(deCasa.has(url), url);
 });

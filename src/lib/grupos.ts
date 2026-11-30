@@ -1,6 +1,6 @@
 import { gerarId, getConfigOperacao, expirarOfertasAntigas } from "./db";
 import { getDbV4, salvarConfigAutomacao } from "./db-v4";
-import { FONTES_GERAIS, NICHOS, NICHOS_POR_ID, classificarNichos, lerListaNichos, nichosParaLigarFontes } from "./nichos";
+import { FONTES_GERAIS, NICHOS, NICHOS_POR_ID, classificarNichos, lerListaNichos } from "./nichos";
 import { dispararOfertaEmGrupos, inicioDoDiaISO } from "./disparador";
 import { detectarLoja, ehLojaOficial, linkDeLojaOficial, type LojaOficial } from "./afiliado";
 import { formatarMensagemOferta } from "./parser";
@@ -290,7 +290,7 @@ export function atualizarGrupo(
     Number(novo.ativo),
     jid
   );
-  if (parcial.nichos !== undefined) ligarFontesDosNichos(nichosParaLigarFontes(novo.nichos));
+  if (parcial.nichos !== undefined) ligarFontesDosNichos(novo.nichos);
   // Mudou o filtro: a esteira do grupo e refeita na hora (o que voce mexeu na mao fica)
   const mudouFiltro = ["nichos", "desconto_min", "lojas", "preco_min", "preco_max"].some(
     (k) => (parcial as Record<string, unknown>)[k] !== undefined
@@ -330,6 +330,24 @@ export function ligarFontesDosNichos(nichos: string[]): number {
           `INSERT INTO fontes (id, nome, tipo, url, loja_padrao, marca_id, ativa, intervalo_min, ultima_coleta, total_coletadas, criado_em, nicho)
            VALUES (?, ?, 'rss', ?, 'outra', ?, 1, 15, NULL, 0, ?, ?)`
         ).run(gerarId("fnt"), f.nome, f.url, marca.id, new Date().toISOString(), id);
+        ligadas++;
+      }
+    }
+    // Fontes emprestadas: so liga, sem trocar o nicho da fonte (o titulo decide o nicho da oferta)
+    for (const f of nicho.garimpa || []) {
+      const existe = db.prepare("SELECT id, ativa FROM fontes WHERE url = ?").get(f.url) as
+        | { id: string; ativa: number }
+        | undefined;
+      if (existe) {
+        if (!existe.ativa) {
+          db.prepare("UPDATE fontes SET ativa = 1 WHERE id = ?").run(existe.id);
+          ligadas++;
+        }
+      } else {
+        db.prepare(
+          `INSERT INTO fontes (id, nome, tipo, url, loja_padrao, marca_id, ativa, intervalo_min, ultima_coleta, total_coletadas, criado_em, nicho)
+           VALUES (?, ?, 'rss', ?, 'outra', ?, 1, 15, NULL, 0, ?, '')`
+        ).run(gerarId("fnt"), f.nome, f.url, marca.id, new Date().toISOString());
         ligadas++;
       }
     }
