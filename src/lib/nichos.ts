@@ -71,6 +71,45 @@ export const NICHOS: Nicho[] = [
     ],
   },
   {
+    // Nicho enxuto para grupo de cozinha/confeitaria (ex.: Bia Diário Gourmet).
+    // Fica separado de "casa" para nao puxar sofa, colchao, ventilador etc.
+    id: "cozinha",
+    nome: "Cozinha & Confeitaria",
+    palavras: [
+      // eletroportateis de cozinha
+      "batedeira", "planetaria", "liquidificador", "mixer", "processador de alimentos", "multiprocessador",
+      "air fryer", "airfryer", "fritadeira", "cafeteira", "moedor de cafe", "chaleira", "sanduicheira",
+      "grill!", "panela eletrica", "panela de pressao", "forno eletrico", "micro-ondas", "microondas",
+      "maquina de waffle", "waffle", "pipoqueira", "espremedor", "centrifuga", "iogurteira", "maquina de pao",
+      "kitchenaid", "oster",
+      // panelas e formas
+      "panela", "frigideira", "cacarola", "wok!", "assadeira", "forma de bolo", "forma para bolo",
+      "forma de silicone", "forma de pudim", "forma de cupcake", "forma de aro", "forma redonda",
+      "forma retangular", "forma quadrada", "kit formas", "jogo de formas", "refratario", "travessa", "le creuset",
+      "brinox", "rochedo",
+      // utensilios
+      "faca de chef", "faca do chef", "jogo de facas", "faca!", "facas!", "tabua de corte", "tabua!",
+      "fouet", "batedor de ovos", "espatula", "pao duro", "escumadeira", "peneira", "ralador", "descascador",
+      "rolo de massa", "boleador", "pinca culinaria", "colher medidora", "colheres medidoras",
+      "xicara medidora", "copo medidor", "balanca de cozinha", "balanca culinaria", "termometro culinario",
+      "termometro para alimentos", "mandoline", "fatiador", "utensilio", "oxo!",
+      // confeitaria
+      "confeitar", "confeitaria", "bico de confeitar", "bicos de confeitar", "saco de confeitar",
+      "manga de confeitar", "bailarina giratoria", "boleira", "suporte para bolo", "cortador de biscoito",
+      "cortadores de biscoito", "forminha", "forminhas", "corante alimenticio", "corante gel", "granulado",
+      "chocolate nobre", "chocolate em barra", "callebaut", "harald", "cacau em po", "fondant", "acetato",
+      "tapete de silicone", "papel manteiga", "macarico culinario", "wilton",
+      // armazenamento
+      "pote hermetico", "potes hermeticos", "pote de vidro", "potes de vidro", "porta tempero",
+      "porta temperos", "organizador de cozinha", "marmita",
+    ],
+    // Sem fontes proprias de proposito: a oferta herda o nicho da fonte (classificarOfertasPendentes)
+    // e cada URL de fonte guarda um nicho so. Reaproveitar as fontes de "casa" faria um ventilador
+    // de Eletroportateis virar "cozinha". Aqui a classificacao e so pelo titulo; as ofertas chegam
+    // pelas fontes de "casa" (Eletroportateis, Utensilios Domesticos).
+    fontes: [],
+  },
+  {
     id: "beleza",
     nome: "Beleza & Cuidados",
     palavras: [
