@@ -28,7 +28,7 @@ A Parte A foi executada e depois juntada com a branch `feat/nicho-cozinha` do Ro
 | # | Decisão | Opções | Padrão sugerido |
 |---|---------|--------|-----------------|
 | D1 | De quem são as contas de afiliado | **Decidido (30/11): do Rodrigo** | — |
-| D2 | Número do WhatsApp que dispara | **Decidido (30/11): número do Rodrigo** | — |
+| D2 | Número do WhatsApp que dispara | **Decidido (30/11): chip novo dedicado (eSIM pré-pago)**, nem o pessoal nem o Business atual | Segunda conta no WhatsApp comum do iPhone, ou Android reserva sempre no Wi-Fi |
 | D3 | Onde roda | PC do Rodrigo / VPS | VPS (o WhatsApp precisa de máquina ligada 24h) |
 | D4 | Nome do grupo | 10 opções enviadas em 30/11 | aguardando escolha |
 
