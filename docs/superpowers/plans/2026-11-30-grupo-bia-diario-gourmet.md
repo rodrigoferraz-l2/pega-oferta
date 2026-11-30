@@ -27,10 +27,10 @@ A Parte A foi executada e depois juntada com a branch `feat/nicho-cozinha` do Ro
 
 | # | Decisão | Opções | Padrão sugerido |
 |---|---------|--------|-----------------|
-| D1 | De quem são as contas de afiliado | Bia / Rodrigo / split | Contas da Bia (a comissão é dela, e o Rodrigo opera) |
-| D2 | Número do WhatsApp que dispara | pessoal da Bia / chip dedicado | Chip dedicado (o risco de ban não atinge o número pessoal) |
+| D1 | De quem são as contas de afiliado | **Decidido (30/11): do Rodrigo** | — |
+| D2 | Número do WhatsApp que dispara | **Decidido (30/11): número do Rodrigo** | — |
 | D3 | Onde roda | PC do Rodrigo / VPS | VPS (o WhatsApp precisa de máquina ligada 24h) |
-| D4 | Nome do grupo | — | "Achadinhos da Bia · Cozinha & Culinária" |
+| D4 | Nome do grupo | 10 opções enviadas em 30/11 | aguardando escolha |
 
 ## Mapa de arquivos
 
